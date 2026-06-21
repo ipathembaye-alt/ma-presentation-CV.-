@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; } body { font-family: Arial, sans-serif; background: #f0f4ff; transition: 0.5s; }
+#theme { display: block; margin: 20px auto; padding: 10px 25px; border: none; border-radius: 25px; background: blue; color: white; cursor: pointer; font-size: 15px; transition: 0.3s; position: fixed; top: 70px; right: 15px; z-index: 1001; }
+#theme:hover { background: #0000cc; transform: scale(1.05); }
+#menu { position: sticky; top: 0; background: white; padding: 12px; text-align: center; z-index: 1000; max-height: 60px; display: flex; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+#menu ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0 10px; gap: 15px; width: 100%; }
+#menu a { text-decoration: none; color: blue; font-weight: bold; padding: 6px 12px; border-radius: 20px; transition: 0.3s; display: inline-block; }
+#menu a:hover, #menu a.actif { background: blue; color: white; }
+.container { width: 80%; margin: 20px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e8f0ff, #ffffff); border-radius: 12px; }
+header img { width: 160px; height: 160px; border-radius: 50%; border: 4px solid blue; animation: photo 3s infinite alternate; object-fit: cover; }
+@keyframes photo { from { transform: scale(1); } to { transform: scale(1.06); } }
+h1 { color: blue; margin: 15px 0 5px; font-size: 28px; } .soustitre { color: gray; font-size: 16px; }
+section { margin: 25px 0; padding: 20px; border-radius: 12px; border-left: 4px solid blue; background: #fafafa; transition: box-shadow 0.3s, transform 0.3s; }
+section:hover { box-shadow: 0 5px 15px rgba(0, 0, 255, 0.1); transform: translateY(-3px); }
+h2 { color: blue; margin-bottom: 15px; font-size: 20px; }
+ul { list-style: none; line-height: 2.2; } ul li { padding: 2px 0; transition: 0.3s; }
+ul li:hover { color: blue; transform: translateX(8px); }
+footer { text-align: center; background: blue; color: white; padding: 20px; border-radius: 10px; margin-top: 30px; line-height: 2; }
+#btnTop { position: fixed; bottom: 30px; right: 30px; background: blue; color: white; border: none; border-radius: 50%; width: 48px; height: 48px; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,255,0.3); z-index: 1001; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+#btnTop:hover { background: #0000cc; transform: scale(1.1); } #btnTop.visible { opacity: 1; pointer-events: auto; }
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const menu = document.getElementById("menu");
+  const sections = document.querySelectorAll(".container section");
+  const ul = document.createElement("ul");
+  sections.forEach(s => {
+    const h2 = s.querySelector("h2");
+    if (h2) ul.innerHTML += `<li><a href="#${s.id}">${h2.textContent}</a></li>`;
+  });
+  menu.appendChild(ul);
+  const liens = menu.querySelectorAll("a");
+  liens.forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById(a.getAttribute("href").slice(1)).scrollIntoView({ behavior: "smooth" });
+  }));
+  const setActif = () => sections.forEach(s => {
+    const pos = window.scrollY + 120;
+    if (pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight) {
+      liens.forEach(l => l.classList.remove("actif"));
+      menu.querySelector(`a[href="#${s.id}"]`).classList.add("actif");
+    }
+  });
+  window.addEventListener("scroll", setActif); setActif();
+  const btnTop = document.getElementById("btnTop");
+  window.addEventListener("scroll", () => btnTop.classList.toggle("visible", window.scrollY > 300));
+  btnTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+});
+
+</script>
+
+
+
+
+
+<body>
+    
+
+    
+ <nav id="menu"></nav>
+
+    <div class="container">
+
+        <header>
+            <img src="../html/WhatsApp Image 2026-04-07 at 23.53.14 (1).jpeg" alt="Ma photo" height="120" width="100">
+            <h1>Ibrahima Pathé Mbaye</h1>
+            <p class="soustitre">Étudiant en Informatique</p>
+        </header>
+
+        <section id="profil">
+            <h2>👤 Profil</h2>
+            <p>Étudiant passionné par l'informatique et les nouvelles technologies.
+            Motivé, sérieux et prêt à développer ses compétences dans le domaine
+            du développement web et de la data science.</p>
+        </section>
+
+        <section id="etat">
+            <h2>📋 État Civil</h2>
+            <ul>
+                <li>👤 Prénom : Ibrahima Pathé</li>
+                <li>👥 Nom : Mbaye</li>
+                <li>📞 Téléphone : 78 704 37 35</li>
+                <li>📍 Adresse : Rufisque, Sénégal</li>
+            </ul>
+        </section>
+
+        <section id="competence">
+            <h2>🛠️ Compétences</h2>
+            <ul>
+                <li>HTML / CSS</li>
+                <li>Java / Python</li>
+                <li>Word, Excel, PowerPoint</li>
+            </ul>
+            <div class="barres"></div>
+        </section>
+
+        <section id="experience">
+            <h2>💼 Expériences</h2>
+            <ul>
+                <li>Création de pages web en HTML et CSS</li>
+                <li>Participation à des formations en informatique</li>
+            </ul>
+        </section>
+
+        <section id="formation">
+            <h2>🎓 Formation et Diplômes</h2>
+            <ul>
+                <li><strong>Licence en Informatique</strong> — UCAD (2023-2026)</li>
+                <li><strong>Baccalauréat Série S</strong> — 2023</li>
+                <li><strong>Formation Développement Web</strong> — HTML, CSS, JavaScript</li>
+                <li><strong>Formation Data Science</strong> — Python, Machine Learning</li>
+            </ul>
+        </section>
+
+        <section id="langue">
+            <h2>🌍 Langues</h2>
+            <ul>
+                <li>🇫🇷 Français</li>
+                <li>🇸🇳 Wolof</li>
+                <li>🇬🇧 Anglais (débutant)</li>
+            </ul>
+        </section>
+
+        <section id="interet">
+            <h2>⭐ Centres d'intérêt</h2>
+            <ul>
+                <li>💻 Informatique et nouvelles technologies</li>
+                <li>🌐 Développement web</li>
+                <li>📚 Lecture</li>
+                <li>🎮 Jeux vidéo</li>
+                <li>✈️ Voyages</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>Copyright ©️ 2026 - Ibrahima Pathé Mbaye</p>
+            <p>📞 78 704 37 35 | 📍 Rufisque, Sénégal</p>
+        </footer>
+
+    </div>
+
+    
+
+</body>
+</html>
